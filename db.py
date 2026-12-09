@@ -92,3 +92,34 @@ def complete_task(task_id):
             "UPDATE tasks SET status = 'completed' WHERE id = ?",
             (task_id,),
         )
+
+
+def create_med_table():
+    with get_connection() as conn:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS med_log (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_input TEXT,
+                medicine TEXT,
+                amount TEXT,
+                given_at TEXT,
+                gap_hours REAL
+            )
+        """)
+
+
+def add_med_log(user_input, entry, gap_hours):
+    with get_connection() as conn:
+        conn.execute(
+            """INSERT INTO med_log (user_input, medicine, amount, given_at, gap_hours)
+               VALUES (?, ?, ?, ?, ?)""",
+            (user_input, entry["medicine"], entry.get("amount"), entry["given_at"], gap_hours),
+        )
+
+
+def get_med_logs():
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT * FROM med_log ORDER BY given_at DESC"
+        ).fetchall()
+    return [dict(row) for row in rows]
