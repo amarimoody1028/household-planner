@@ -67,3 +67,28 @@ def get_tasks(status="pending"):
             (status,),
         ).fetchall()
     return [dict(row) for row in rows]
+
+
+def get_subtasks(task_id):
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT * FROM subtasks WHERE task_id = ? ORDER BY id",
+            (task_id,),
+        ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def set_subtask_done(subtask_id, done):
+    with get_connection() as conn:
+        conn.execute(
+            "UPDATE subtasks SET done = ? WHERE id = ?",
+            (1 if done else 0, subtask_id),
+        )
+
+
+def complete_task(task_id):
+    with get_connection() as conn:
+        conn.execute(
+            "UPDATE tasks SET status = 'completed' WHERE id = ?",
+            (task_id,),
+        )

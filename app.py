@@ -1,6 +1,6 @@
 import streamlit as st
 from llm import parse_command
-from db import create_tables, add_task, get_tasks
+from db import create_tables, add_task, get_tasks, get_subtasks, set_subtask_done, complete_task
 
 create_tables()
 
@@ -18,7 +18,17 @@ if st.button("Add task"):
 
 st.subheader("Upcoming tasks")
 for task in get_tasks():
-    st.write(
-        f"**{task['task_date']} {task['task_time'] or ''}** — "
-        f"{task['description']} ({task['task_type']})"
-    )
+    label = f"{task['task_date']} {task['task_time'] or ''} — {task['description']} ({task['task_type']})"
+    with st.expander(label):
+        for sub in get_subtasks(task["id"]):
+            checked = st.checkbox(
+                f"{sub['step']} ({sub['timing']})",
+                value=bool(sub["done"]),
+                key=f"sub_{sub['id']}",
+            )
+            if checked != bool(sub["done"]):
+                set_subtask_done(sub["id"], checked)
+                st.rerun()
+        if st.button("Mark task done", key=f"done_{task['id']}"):
+            complete_task(task["id"])
+            st.rerun()
