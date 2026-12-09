@@ -1,6 +1,6 @@
 import json
 import os
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from dotenv import load_dotenv
 from groq import Groq
@@ -11,6 +11,8 @@ MODEL = "openai/gpt-oss-20b"
 
 RULES = """You turn a household planning command into JSON.
 Today is {today} ({weekday}).
+Upcoming dates:
+{calendar}
 Return only JSON with these keys:
 - "description": short task name
 - "date": YYYY-MM-DD
@@ -20,9 +22,19 @@ Return only JSON with these keys:
 """
 
 
+def upcoming_days(today):
+    # a mini calendar so the AI looks dates up instead of calculating them
+    lines = []
+    for i in range(1, 15):
+        d = today + timedelta(days=i)
+        lines.append(f"{d.strftime('%A')} = {d.isoformat()}")
+    return "\n".join(lines)
+
+
 def parse_command(command):
     today = date.today()
-    rules = RULES.format(today=today.isoformat(), weekday=today.strftime("%A"))
+    rules = RULES.format(today=today.isoformat(), weekday=today.strftime("%A"),
+                         calendar=upcoming_days(today))
 
     response = client.chat.completions.create(
         model=MODEL,

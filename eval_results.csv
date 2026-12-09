@@ -1,0 +1,16 @@
+command,expected_date,got_date,expected_time,got_time,expected_type,got_type,date_ok,time_ok,type_ok
+Cook dinner on Friday at 7pm,2026-12-11,2026-12-11,19:00,19:00,meal,chore,True,True,False
+Dentist appointment Monday at 9am,2026-12-14,2026-12-14,09:00,09:00,appointment,appointment,True,True,True
+Study for my stats exam tomorrow at 8pm,2026-12-10,2026-12-10,20:00,20:00,study,study,True,True,True
+Clean the kitchen Saturday at 10am,2026-12-12,2026-12-12,10:00,10:00,chore,chore,True,True,True
+Doctor visit for my daughter Thursday at 2:30pm,2026-12-10,2026-12-10,14:30,14:30,appointment,appointment,True,True,True
+Meal prep lunches on Sunday at 4pm,2026-12-13,2026-12-13,16:00,16:00,meal,meal,True,True,True
+Do laundry tomorrow at 6pm,2026-12-10,2026-12-10,18:00,18:00,chore,chore,True,True,True
+Finish my Python homework Friday at 9pm,2026-12-11,2026-12-11,21:00,21:00,study,study,True,True,True
+Bake cookies for daycare Saturday at 1pm,2026-12-12,2026-12-12,13:00,13:00,meal,chore,True,True,False
+Vacuum the living room Monday at 7pm,2026-12-14,2026-12-14,19:00,19:00,chore,chore,True,True,True
+Parent-teacher conference Tuesday at 3:15pm,2026-12-15,2026-12-15,15:15,15:15,appointment,appointment,True,True,True
+Read chapter 5 for class Sunday at 8pm,2026-12-13,2026-12-13,20:00,20:00,study,study,True,True,True
+Take out the trash Thursday at 7pm,2026-12-10,2026-12-10,19:00,19:00,chore,chore,True,True,True
+Oil change appointment Saturday at 9am,2026-12-12,2026-12-12,09:00,09:00,appointment,appointment,True,True,True
+Make breakfast for the family tomorrow at 7:30am,2026-12-10,2026-12-10,07:30,07:30,meal,meal,True,True,True
